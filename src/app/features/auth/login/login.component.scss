@@ -1,0 +1,99 @@
+// Custom styles for login component
+.login-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+// Form animations
+.form-group {
+  transition: all 0.3s ease-in-out;
+}
+
+// Input focus effects
+input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+// Button hover effects
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+// Loading spinner animation
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+// Social login button hover effects
+.social-button {
+  transition: all 0.3s ease-in-out;
+}
+
+.social-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+// Error message animation
+.error-message {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Form validation styles
+.invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+  .login-container {
+    padding: 1rem;
+  }
+  
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Custom checkbox styling
+input[type="checkbox"] {
+  accent-color: #6366f1;
+}
+
+// Password toggle button
+.password-toggle {
+  transition: color 0.2s ease-in-out;
+}
+
+.password-toggle:hover {
+  color: #4f46e5;
+}
+
+// Demo credentials styling
+.demo-credentials {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid #93c5fd;
+}

@@ -1,0 +1,171 @@
+<!-- Hero Section -->
+<section class="hero bg-gradient-to-r from-pink-500 to-purple-600 text-white py-20">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        Discover Your
+        <span class="text-yellow-300">Beauty</span> Potential
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-pink-100">
+        Premium skin care and hair care products for healthy, glowing skin and beautiful hair. 
+        Transform your beauty routine with our curated collection.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="bg-yellow-300 text-gray-900 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-yellow-200 transition-colors">
+          Shop Beauty Products
+        </button>
+        <button class="border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+          View Deals
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Shop by Category</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let category of categories" 
+           class="group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="relative h-48 overflow-hidden">
+          <img [src]="category.image" 
+               [alt]="category.name" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+          <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-30 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 text-white">
+            <h3 class="text-xl font-bold">{{ category.name }}</h3>
+            <p class="text-sm">{{ category.count }} products</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Featured Products</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let product of featuredProducts" 
+           class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow group">
+        <div class="relative">
+          <img [src]="product.image" 
+               [alt]="product.name" 
+               class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+          <div class="absolute top-4 left-4">
+            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+              {{ product.badge }}
+            </span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <button class="bg-white bg-opacity-90 hover:bg-opacity-100 p-2 rounded-full transition-opacity">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">{{ product.name }}</h3>
+          <div class="flex items-center mb-3">
+            <div class="flex text-yellow-400">
+              <span *ngFor="let star of [1,2,3,4,5]" 
+                    [class]="star <= product.rating ? 'text-yellow-400' : 'text-gray-300'">
+                ★
+              </span>
+            </div>
+            <span class="ml-2 text-sm text-gray-600">({{ product.reviews }} reviews)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="text-2xl font-bold text-gray-900">${{ product.price }}</span>
+              <span class="text-lg text-gray-500 line-through">${{ product.originalPrice }}</span>
+            </div>
+            <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-800">Free Shipping</h3>
+        <p class="text-gray-600">Free shipping on orders over $50. Fast and reliable delivery worldwide.</p>
+      </div>
+      <div class="text-center">
+        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-800">Beauty Guarantee</h3>
+        <p class="text-gray-600">100% satisfaction guarantee on all beauty products. Return any item within 30 days for a full refund.</p>
+      </div>
+      <div class="text-center">
+        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-800">Beauty Experts</h3>
+        <p class="text-gray-600">Get personalized beauty advice from our certified skincare and hair care experts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What Our Customers Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div *ngFor="let testimonial of testimonials" 
+           class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center mb-4">
+          <img [src]="testimonial.avatar" 
+               [alt]="testimonial.name" 
+               class="w-12 h-12 rounded-full mr-4">
+          <div>
+            <h4 class="font-semibold text-gray-800">{{ testimonial.name }}</h4>
+            <p class="text-sm text-gray-600">{{ testimonial.role }}</p>
+          </div>
+        </div>
+        <div class="flex text-yellow-400 mb-3">
+          <span *ngFor="let star of [1,2,3,4,5]">★</span>
+        </div>
+        <p class="text-gray-600 italic">"{{ testimonial.content }}"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-16 bg-pink-600 text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-4">Beauty Insider</h2>
+    <p class="text-xl mb-8 text-pink-100">Subscribe to our newsletter for exclusive beauty tips, new product launches, and special offers.</p>
+    <div class="max-w-md mx-auto flex">
+      <input type="email" 
+             placeholder="Enter your email" 
+             class="flex-1 px-4 py-3 rounded-l-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-300">
+      <button class="bg-yellow-300 text-gray-900 px-6 py-3 rounded-r-lg font-semibold hover:bg-yellow-200 transition-colors">
+        Subscribe
+      </button>
+    </div>
+  </div>
+</section>
