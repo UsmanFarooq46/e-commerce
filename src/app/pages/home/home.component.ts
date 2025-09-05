@@ -48,22 +48,22 @@ export class HomeComponent {
   categories = [
     {
       name: 'Skin Care',
-      image: 'https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=300',
+      image: 'images/skin_care.jpeg',
       count: 245
     },
     {
       name: 'Hair Care',
-      image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300',
+      image: 'images/hair_care.jpeg',
       count: 189
     },
     {
       name: 'Makeup',
-      image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300',
+      image: 'images/makeup.jpeg',
       count: 156
     },
     {
       name: 'Fragrance',
-      image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=300',
+      image: 'images/fragerance.jpeg',
       count: 98
     }
   ];
@@ -97,5 +97,13 @@ export class HomeComponent {
   onNewsletterSubmit(email: string) {
     console.log('Newsletter subscription:', email);
     // Implement newsletter subscription logic here
+  }
+
+  // Get background image URL
+  getBackgroundImageUrl(imagePath: string): string {
+    console.log("imagePath", imagePath);
+    const fullUrl = `url('${imagePath}')`;
+    console.log("Full URL:", fullUrl);
+    return fullUrl;
   }
 }

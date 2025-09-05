@@ -1,8 +1,8 @@
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-gradient-to-br from-pink-50 to-purple-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-md w-full space-y-8">
     <!-- Back to Home Link -->
     <div class="text-left">
-      <a routerLink="/" class="inline-flex items-center text-sm text-gray-600 hover:text-indigo-600 transition-colors">
+      <a routerLink="/" class="inline-flex items-center text-sm text-gray-600 hover:text-pink-600 transition-colors">
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
         </svg>
@@ -13,12 +13,12 @@
     <!-- Header -->
     <div class="text-center">
       <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
-        Sign in to your account
+        Welcome back to BeautyStore
       </h2>
       <p class="mt-2 text-sm text-gray-600">
-        Or
+        Don't have an account?
         <a routerLink="/register" class="font-medium text-pink-600 hover:text-pink-500 transition-colors">
-          create a new account
+          Create one here
         </a>
       </p>
     </div>
@@ -42,7 +42,7 @@
               id="email"
               type="email" 
               formControlName="email"
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-colors"
               placeholder="Enter your email"
               [class.border-red-500]="f['email'].invalid && f['email'].touched">
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
@@ -67,7 +67,7 @@
               id="password"
               [type]="showPassword ? 'text' : 'password'"
               formControlName="password"
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors pr-10"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-colors pr-10"
               placeholder="Enter your password"
               [class.border-red-500]="f['password'].invalid && f['password'].touched">
             <button 
@@ -96,7 +96,7 @@
               id="rememberMe"
               type="checkbox" 
               formControlName="rememberMe"
-              class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+              class="h-4 w-4 text-pink-600 focus:ring-pink-500 border-gray-300 rounded">
             <label for="rememberMe" class="ml-2 block text-sm text-gray-700">
               Remember me
             </label>
@@ -104,7 +104,7 @@
           <button 
             type="button"
             (click)="onForgotPassword()"
-            class="text-sm text-indigo-600 hover:text-indigo-500 transition-colors">
+            class="text-sm text-pink-600 hover:text-pink-500 transition-colors">
             Forgot password?
           </button>
         </div>
@@ -113,7 +113,7 @@
         <button 
           type="submit"
           [disabled]="isLoading"
-          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200">
           <svg *ngIf="isLoading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -159,15 +159,6 @@
           </button>
         </div>
       </div>
-    </div>
-
-    <!-- Demo Credentials -->
-    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-      <h3 class="text-sm font-medium text-blue-800 mb-2">Demo Credentials:</h3>
-      <p class="text-sm text-blue-700">
-        <strong>Email:</strong> admin&#64;example.com<br>
-        <strong>Password:</strong> password123
-      </p>
     </div>
   </div>
 </div>

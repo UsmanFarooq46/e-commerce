@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
+import { tap, map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { AuthApiService } from './auth-api.service';
 import { User, LoginRequest, RegisterRequest, AuthState } from '../models/user.model';
@@ -109,11 +110,12 @@ export class AuthService {
       ...this.authState(),
       isLoading: true
     });
-
+    
     return this.authApiService.login(request).pipe(
       // Handle response
-      (response: any) => {
-        if (response.success) {
+      tap((response: any) => {
+             
+        if (response && response.user && response.token) {
           this.setUser(response.user);
           this.setToken(response.token);
         }
@@ -122,9 +124,7 @@ export class AuthService {
           ...this.authState(),
           isLoading: false
         });
-
-        return response;
-      }
+      })
     );
   }
 

@@ -1,9 +1,9 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:3200',
+  apiBaseUrl: 'http://localhost:3200/api',
   apiEndpoints: {
-    register: '/register',
-    login: '/login',
+    register: '/auth/register',
+    login: '/auth/login',
     logout: '/logout',
     profile: '/profile',
     refreshToken: '/refresh-token'

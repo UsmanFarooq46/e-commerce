@@ -78,7 +78,7 @@
 
         <!-- User Account / Login -->
         <div *ngIf="currentUser$ | async as user; else loginButton" class="flex items-center space-x-2">
-          <span class="text-sm text-gray-700">Hello, {{ user.name }}</span>
+          <span class="text-sm text-gray-700">Hello, {{ user.firstName }} {{ user.lastName }}</span>
           <button (click)="logout()" 
                   class="p-2 text-gray-700 hover:text-blue-600 transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,7 +156,7 @@
         <!-- Mobile User Menu -->
         <div class="pt-4 border-t border-gray-200">
           <div *ngIf="currentUser$ | async as user; else mobileLoginButton" class="flex items-center justify-between py-2">
-            <span class="text-sm text-gray-700">Hello, {{ user.name }}</span>
+            <span class="text-sm text-gray-700">Hello, {{ user.firstName }} {{ user.lastName }}</span>
             <button (click)="logout()" 
                     class="text-sm text-red-600 hover:text-red-500 transition-colors">
               Logout
