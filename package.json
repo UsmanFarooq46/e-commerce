@@ -5,11 +5,14 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:e_commerce": "node dist/e_commerce/server/server.mjs",
     "dev:ssr": "ng run e_commerce:serve-ssr",
-    "build:ssr": "ng build && ng run e_commerce:server"
+    "build:ssr": "ng build && ng run e_commerce:server",
+    "deploy": "ng build --configuration production --base-href /e_commerce/ && npx angular-cli-ghpages --dir=dist/e_commerce/browser",
+    "predeploy": "npm run build:prod"
   },
   "private": true,
   "dependencies": {
@@ -35,6 +38,7 @@
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
+    "angular-cli-ghpages": "^2.0.3",
     "autoprefixer": "^10.4.21",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",

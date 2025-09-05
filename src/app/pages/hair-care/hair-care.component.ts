@@ -94,15 +94,30 @@ export class HairCareComponent implements OnInit, OnDestroy {
   }
 
   filterProducts(): void {
+    // First get all hair-care products
     this.subscription.add(
-      this.productService.filterProducts({
-        category: 'hair-care',
-        brand: this.filterState.selectedBrands,
-        priceRange: this.filterState.priceRange,
-        rating: this.filterState.selectedRating,
-        inStock: this.filterState.inStockOnly,
-        searchTerm: this.searchTerm
-      }).subscribe(filteredProducts => {
+      this.productService.getProductsByCategory('hair-care').subscribe(allHairCareProducts => {
+        let filteredProducts = allHairCareProducts;
+
+        if (this.filterState.selectedCategory !== 'all') {
+          filteredProducts = filteredProducts.filter(p => p.subcategory === this.filterState.selectedCategory);
+        }
+
+        filteredProducts = filteredProducts.filter(product => {
+          const matchesBrand = this.filterState.selectedBrands.length === 0 || 
+                              this.filterState.selectedBrands.includes(product.brand);
+          const matchesPrice = product.price >= this.filterState.priceRange.min && 
+                              product.price <= this.filterState.priceRange.max;
+          const matchesRating = product.rating >= this.filterState.selectedRating;
+          const matchesStock = !this.filterState.inStockOnly || product.inStock;
+          const matchesSearch = this.searchTerm === '' || 
+                               product.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+                               product.brand.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+                               product.description.toLowerCase().includes(this.searchTerm.toLowerCase());
+
+          return matchesBrand && matchesPrice && matchesRating && matchesStock && matchesSearch;
+        });
+
         this.filteredProducts = filteredProducts;
         this.filterConfig.productCount = this.filteredProducts.length;
         this.sortProducts();
@@ -155,6 +170,7 @@ export class HairCareComponent implements OnInit, OnDestroy {
       selectedRating: 0,
       inStockOnly: false
     };
+    this.searchTerm = '';
     this.filterProducts();
   }
 
