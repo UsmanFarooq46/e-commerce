@@ -21,6 +21,9 @@ export class NavigationComponent implements OnInit {
 
   ngOnInit() {
     // Component initialization
+    this.currentUser$.subscribe(user => {
+      console.log('Navigation - Current user:', user);
+    });
   }
 
   toggleMenu() {

@@ -45,25 +45,20 @@ export class LoginComponent {
 
       const formData = this.loginForm.value;
       
-      // Create LoginRequest object
+      // Create LoginRequest object (matching your API structure)
       const loginRequest: LoginRequest = {
         email: formData.email,
         password: formData.password,
-        rememberMe: formData.rememberMe
       };
 
       // Call API through AuthService
       this.authService.login(loginRequest).subscribe({
         next: (response) => {
-          if (response.success) {
-            // Login successful
-            this.router.navigate(['/']);
-          } else {
-            this.errorMessage = response.message || 'Login failed';
-          }
+          this.router.navigateByUrl('/');
           this.isLoading = false;
         },
         error: (error) => {
+          console.error('Login error:', error);
           this.errorMessage = error.message || 'Login failed. Please check your credentials.';
           this.isLoading = false;
         }

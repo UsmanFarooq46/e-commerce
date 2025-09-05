@@ -5,6 +5,13 @@
   overflow: hidden;
 }
 
+// Category background images
+.category-bg {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
 .hero::before {
   content: '';
   position: absolute;

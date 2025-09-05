@@ -96,15 +96,9 @@ export class RegisterComponent {
         profileImage: formData.profileImage || undefined
       };
 
-      // Call API through AuthService
       this.authService.register(registerRequest).subscribe({
         next: (response) => {
-          if (response.success) {
-            // Registration successful
-            this.router.navigate(['/login']);
-          } else {
-            this.errorMessage = response.message || 'Registration failed';
-          }
+          this.router.navigateByUrl('/login');
           this.isLoading = false;
         },
         error: (error) => {
